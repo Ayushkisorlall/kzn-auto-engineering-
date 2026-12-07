@@ -11,16 +11,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --ink: #182629;
-            --ink-soft: #26383b;
-            --paper: #f3f4ef;
+            --ink: #17211d;
+            --ink-soft: #26332d;
+            --paper: #f2f3ed;
             --white: #fff;
-            --text: #435052;
-            --muted: #aab4b1;
-            --line: #d7ddda;
-            --signal: #ef6545;
-            --signal-dark: #d94f32;
-            --teal: #b6d2c8;
+            --text: #414b45;
+            --muted: #aab4ad;
+            --line: #d9ded6;
+            --signal: #f26b5f;
+            --signal-dark: #ad3f36;
+            --teal: #f26b5f;
             --content: 1180px;
         }
 
@@ -220,6 +220,11 @@
         .contact-detail b { display: block; color: var(--ink); font-size: .88rem; }
         .contact-detail p { margin: 2px 0 0; font-size: .92rem; }
         .contact-detail a { color: var(--signal-dark); font-weight: 700; }
+        .opening-hours { display: grid; gap: 5px; margin: 5px 0 0; }
+        .opening-hours div { display: grid; grid-template-columns: 82px max-content; gap: 8px; align-items: baseline; }
+        .opening-hours dt, .opening-hours dd { margin: 0; font-size: .88rem; line-height: 1.45; }
+        .opening-hours dt { color: var(--ink-soft); font-weight: 600; }
+        .opening-hours dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
         .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
 
         .mobile-contact-bar { display: none; }
@@ -230,6 +235,247 @@
         .footer-brand { color: var(--white); font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; font-weight: 700; }
 
         :focus-visible { outline: 3px solid #ff9a79; outline-offset: 3px; }
+
+        body { background: var(--paper); }
+        .site-header {
+            background: rgba(23, 33, 29, .98);
+            border-bottom: 1px solid rgba(242, 107, 95, .25);
+            box-shadow: 0 8px 30px rgba(12, 19, 16, .2);
+        }
+        .header-inner { min-height: 82px; }
+        .brand-mark {
+            width: 42px;
+            color: var(--ink);
+            border-radius: 2px;
+            box-shadow: 4px 4px 0 rgba(242, 107, 95, .2);
+        }
+        .brand { letter-spacing: .015em; }
+        .nav-links { gap: 24px; font-size: .82rem; text-transform: uppercase; letter-spacing: .055em; }
+        .nav-links a { transition: color .18s ease; }
+        .nav-links a:hover, .nav-links a:focus-visible { color: var(--signal); }
+        .hero {
+            min-height: min(760px, calc(100svh - 82px));
+            background-position: center 58%;
+        }
+        .hero::before {
+            background: linear-gradient(90deg, rgba(15, 24, 20, .94) 0%, rgba(15, 24, 20, .78) 44%, rgba(15, 24, 20, .24) 100%);
+        }
+        .hero-content { padding-block: 112px 126px; }
+        .hero .eyebrow {
+            display: inline-block;
+            margin-bottom: 22px;
+            padding: 7px 11px;
+            color: var(--signal);
+            border: 1px solid rgba(242, 107, 95, .45);
+            background: rgba(23, 33, 29, .45);
+            font-size: .7rem;
+        }
+        .hero h1 {
+            max-width: 900px;
+            margin-bottom: 26px;
+            font-size: clamp(4rem, 10vw, 8rem);
+            line-height: .84;
+            letter-spacing: -.025em;
+            text-shadow: 0 8px 40px rgba(0, 0, 0, .28);
+        }
+        .hero h1 span { color: var(--signal); }
+        .hero-copy { max-width: 560px; font-size: 1.12rem; }
+        .button {
+            min-height: 54px;
+            padding: 14px 21px;
+            border-radius: 2px;
+            box-shadow: none;
+            font-size: .78rem;
+            letter-spacing: .045em;
+            text-transform: uppercase;
+            transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+        }
+        .button:hover { transform: translateY(-2px); box-shadow: none; }
+        .button:not(.button-outline):not(.button-dark):not(.button-whatsapp):hover { background: #ff8b7d; }
+        .button-outline { border-color: rgba(255, 255, 255, .6); }
+        .button-outline:hover { color: var(--ink); border-color: var(--signal); background: var(--signal); box-shadow: none; }
+        .quick-strip { color: var(--ink); background: var(--signal); }
+        .quick-grid { grid-template-columns: repeat(3, 1fr); }
+        .quick-item { min-height: 112px; border-color: rgba(23, 33, 29, .18); }
+        .quick-symbol { color: var(--ink); font-family: "Barlow Condensed", sans-serif; font-size: 1.55rem; }
+        .quick-item strong { color: var(--ink); text-transform: uppercase; letter-spacing: .035em; }
+        .quick-item span { color: #48533c; }
+        .section { padding-block: 108px; }
+        .eyebrow { letter-spacing: .16em; }
+        h2 { letter-spacing: -.025em; }
+        .section-intro { margin-bottom: 52px; }
+        .about-grid { gap: 88px; }
+        .about-note {
+            padding: 17px 20px;
+            border-left: 4px solid var(--signal-dark);
+            background: #f9e4e0;
+        }
+        .fact-list {
+            padding: 8px 26px;
+            border-top: 3px solid var(--signal);
+            background: var(--white);
+            box-shadow: 12px 12px 0 #f2ded9;
+        }
+        .fact-list li { padding-block: 18px; }
+        .fact-list li:first-child { border-top: 0; }
+        .fact-list li:last-child { border-bottom: 0; }
+        .team-section { color: #d4ddd6; background: var(--ink); }
+        .team-section h2 { color: var(--white); }
+        .team-section .eyebrow { color: var(--signal); }
+        .team-copy > p:not(.eyebrow) { color: #d4ddd6; }
+        .team-disclaimer { color: #aab7ae; }
+        .team-list { border-top: 0; }
+        .team-item {
+            margin-bottom: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-left: 3px solid var(--signal);
+            background: #202d27;
+        }
+        .team-item:last-child { margin-bottom: 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+        .team-item h3 { color: var(--white); }
+        .team-item p:not(.profile-label) { color: #c1ccc4; }
+        .team-item .profile-label { color: var(--signal); }
+        .team-role { color: var(--signal) !important; }
+        .team-avatar { color: var(--signal); background: #101914; }
+        .services-section, .quote-section { background: #e8ebe3; }
+        .service-grid { gap: 18px; }
+        .service-panel {
+            padding: 34px;
+            border-top: 3px solid var(--signal-dark);
+            background: var(--white);
+            box-shadow: 8px 8px 0 rgba(173, 63, 54, .16);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .service-panel:hover { transform: translateY(-3px); box-shadow: 12px 12px 0 rgba(173, 63, 54, .2); }
+        .service-panel h3 { font-size: 2rem; }
+        .service-panel li::before { width: 9px; height: 3px; background: var(--signal-dark); }
+        .quote-layout { gap: 74px; }
+        .quote-copy h2 { color: var(--ink); }
+        .quote-benefits li { color: var(--ink-soft); }
+        .quote-benefits li::before { background: var(--signal-dark); }
+        .quote-form {
+            padding: 34px;
+            border-top: 4px solid var(--signal);
+            background: var(--white);
+            box-shadow: 10px 10px 0 rgba(173, 63, 54, .16);
+        }
+        .quote-field input, .quote-field select, .quote-field textarea {
+            border-color: #cbd2c8;
+            border-radius: 2px;
+            background: #fcfcf9;
+        }
+        .quote-field input:focus, .quote-field select:focus, .quote-field textarea:focus {
+            border-color: var(--signal-dark);
+            outline-color: rgba(242, 107, 95, .65);
+        }
+        .button-dark { color: var(--white); background: var(--ink); }
+        .button-dark:hover { color: var(--signal); background: #26332d; }
+        .button-whatsapp { background: var(--signal); }
+        .button-whatsapp:hover { background: #ff8b7d; }
+        .facility-section { background: var(--signal); }
+        .facility-section h2, .facility-section h3 { color: var(--ink); }
+        .facility-section .section-intro > p:last-child { color: #48533c; }
+        .facility-section .eyebrow, .facility-number { color: var(--ink); }
+        .facility-section .section-intro > p:last-child, .facility-item p { color: var(--ink); }
+        .quick-symbol, .quick-item span { color: var(--ink); }
+        .facility-grid { gap: 12px; border: 0; }
+        .facility-item {
+            min-height: 190px;
+            border: 1px solid rgba(23, 33, 29, .24);
+            background: rgba(255, 255, 255, .13);
+            transition: background .18s ease, transform .18s ease;
+        }
+        .facility-item {
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-left: 3px solid var(--signal);
+            background: var(--ink);
+            box-shadow: 0 12px 30px rgba(23, 33, 29, .2);
+        }
+        .facility-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--signal);
+            background: var(--ink-soft);
+            box-shadow: 0 16px 36px rgba(23, 33, 29, .3);
+        }
+        .facility-item h3 { color: var(--white); }
+        .facility-item p { color: #d3ddd7; }
+        .facility-number { color: var(--signal); }
+        .contact-section { background: var(--white); }
+        .contact-layout { max-width: 900px; }
+        .contact-detail .quick-symbol {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            place-items: center;
+            color: var(--signal);
+            background: var(--ink);
+        }
+        .contact-detail a { color: var(--signal-dark); }
+        .contact-actions { gap: 12px; }
+        .site-footer { background: #101914; }
+        .footer-brand { color: var(--signal); }
+        :focus-visible { outline-color: var(--signal); }
+        @keyframes soft-rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes mark-pop {
+            0% { opacity: 0; transform: scale(.78) rotate(-8deg); }
+            75% { transform: scale(1.06) rotate(2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0); }
+        }
+        .brand-mark { animation: mark-pop .55s cubic-bezier(.2, .8, .2, 1) both; }
+        .hero-content > * { animation: soft-rise .65s cubic-bezier(.2, .7, .2, 1) both; }
+        .hero-content > :nth-child(1) { animation-delay: .08s; }
+        .hero-content > :nth-child(2) { animation-delay: .16s; }
+        .hero-content > :nth-child(3) { animation-delay: .24s; }
+        .hero-content > :nth-child(4) { animation-delay: .32s; }
+        .quick-item { animation: soft-rise .55s cubic-bezier(.2, .7, .2, 1) both; }
+        .quick-item:nth-child(2) { animation-delay: .08s; }
+        .quick-item:nth-child(3) { animation-delay: .16s; }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .65s cubic-bezier(.2, .7, .2, 1), transform .65s cubic-bezier(.2, .7, .2, 1);
+        }
+        .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+        h2::after {
+            display: block;
+            width: 58px;
+            height: 3px;
+            margin-top: 14px;
+            background: var(--signal);
+            content: "";
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        .section-intro h2::after { margin-inline: auto; transform-origin: center; }
+        .facility-section h2::after { background: var(--ink); }
+        .scroll-reveal h2::after {
+            transform: scaleX(0);
+            transition: transform .55s cubic-bezier(.2, .7, .2, 1);
+        }
+        .scroll-reveal.is-visible h2::after { transform: scaleX(1); transition-delay: .18s; }
+        .service-grid .scroll-reveal:nth-child(2),
+        .facility-grid .scroll-reveal:nth-child(2),
+        .team-list .scroll-reveal:nth-child(2) { transition-delay: 90ms; }
+        .facility-grid .scroll-reveal:nth-child(3),
+        .team-list .scroll-reveal:nth-child(3) { transition-delay: 180ms; }
+        .team-item {
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+        .team-item:hover { transform: translateY(-4px); border-color: var(--signal); }
+        .facility-item {
+            transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+        }
+        .contact-detail .quick-symbol { transition: transform .2s ease, color .2s ease; }
+        .contact-detail:hover .quick-symbol { transform: translateY(-3px); color: var(--white); }
+        .team-item.scroll-reveal, .facility-item.scroll-reveal {
+            transition: opacity .65s cubic-bezier(.2, .7, .2, 1), transform .65s cubic-bezier(.2, .7, .2, 1), border-color .2s ease, background .2s ease, box-shadow .2s ease;
+        }
+
         @media (max-width: 760px) {
             .wrap { width: min(var(--content), calc(100% - 36px)); }
             body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
@@ -247,6 +493,7 @@
             .section { padding-block: 70px; }
             .about-grid, .team-layout, .quote-layout, .contact-layout { grid-template-columns: 1fr; gap: 34px; }
             .fact-list li { grid-template-columns: 120px 1fr; gap: 12px; }
+            .fact-list { padding-inline: 18px; }
             .service-grid { grid-template-columns: 1fr; }
             .facility-grid { grid-template-columns: 1fr 1fr; }
             .facility-item { min-height: 165px; padding: 19px; }
@@ -274,10 +521,15 @@
             .facility-grid { grid-template-columns: 1fr; }
             .facility-item { min-height: auto; }
             .fact-list li { grid-template-columns: 1fr; gap: 2px; }
+            .opening-hours div { grid-template-columns: 82px max-content; gap: 8px; }
+            .opening-hours dt, .opening-hours dd { font-size: .82rem; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            *, *::before, *::after { transition-duration: .01ms !important; }
+            *, *::before, *::after {
+                animation: none !important;
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 </head>
@@ -290,10 +542,10 @@
             </a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="#about">About</a>
-                <a href="#team">Team</a>
                 <a href="#services">Services</a>
                 <a href="#quote">Get a quote</a>
                 <a href="#facilities">Facilities</a>
+                <a href="#team">Team</a>
                 <a href="#contact">Contact</a>
             </nav>
         </div>
@@ -333,33 +585,7 @@
                     <li><strong>Address</strong><span><a href="https://www.google.com/maps/search/?api=1&amp;query=11+Platina+Drive%2C+Kuleka%2C+Empangeni%2C+3880" target="_blank" rel="noopener noreferrer">11 Platina Drive, Kuleka, Empangeni, 3880</a></span></li>
                     <li><strong>Phone / WhatsApp</strong><span><a href="tel:+27662333312">+27 66 233 3312</a> · <a href="https://wa.me/27662333312" target="_blank" rel="noopener noreferrer">Message us</a></span></li>
                     <li><strong>Customer rating</strong><span>4.3 / 5 on Google</span></li>
-                    <li><strong>Best time to visit</strong><span>Saturday mornings; mid-week can be busy.</span></li>
                 </ul>
-            </div>
-        </section>
-
-        <section class="section team-section" id="team">
-            <div class="wrap team-layout">
-                <div class="team-copy">
-                    <p class="eyebrow">The people behind the work</p>
-                    <h2>Meet the team.</h2>
-                    <p>Get to know the people whose skills and hard work keep the workshop moving.</p>
-                    <p class="team-disclaimer">Sample profiles shown. Replace with the real team's details before publishing.</p>
-                </div>
-                <div class="team-list" aria-label="Sample workshop team profiles">
-                    <article class="team-item">
-                        <span class="team-avatar" aria-hidden="true">01</span>
-                        <div><p class="profile-label">Placeholder profile</p><h3>Sample Name 01</h3><p class="team-role">Workshop team member</p><p>Supports the team in delivering reliable engineering and mechanical repair work.</p></div>
-                    </article>
-                    <article class="team-item">
-                        <span class="team-avatar" aria-hidden="true">02</span>
-                        <div><p class="profile-label">Placeholder profile</p><h3>Sample Name 02</h3><p class="team-role">Engine machinist</p><p>Focuses on cylinder heads, engine blocks and precision machining work.</p></div>
-                    </article>
-                    <article class="team-item">
-                        <span class="team-avatar" aria-hidden="true">03</span>
-                        <div><p class="profile-label">Placeholder profile</p><h3>Sample Name 03</h3><p class="team-role">Mechanical technician</p><p>Works on vehicle servicing, diagnostics and general mechanical repairs.</p></div>
-                    </article>
-                </div>
             </div>
         </section>
 
@@ -462,14 +688,40 @@
             </div>
         </section>
 
+        <section class="section team-section" id="team">
+            <div class="wrap team-layout">
+                <div class="team-copy">
+                    <p class="eyebrow">The people behind the work</p>
+                    <h2>Meet the team.</h2>
+                    <p>Get to know the people whose skills and hard work keep the workshop moving.</p>
+                    <p class="team-disclaimer">Sample profiles shown. Replace with the real team's details before publishing.</p>
+                </div>
+                <div class="team-list" aria-label="Sample workshop team profiles">
+                    <article class="team-item">
+                        <span class="team-avatar" aria-hidden="true">01</span>
+                        <div><p class="profile-label">Placeholder profile</p><h3>Sample Name 01</h3><p class="team-role">Workshop team member</p><p>Supports the team in delivering reliable engineering and mechanical repair work.</p></div>
+                    </article>
+                    <article class="team-item">
+                        <span class="team-avatar" aria-hidden="true">02</span>
+                        <div><p class="profile-label">Placeholder profile</p><h3>Sample Name 02</h3><p class="team-role">Engine machinist</p><p>Focuses on cylinder heads, engine blocks and precision machining work.</p></div>
+                    </article>
+                    <article class="team-item">
+                        <span class="team-avatar" aria-hidden="true">03</span>
+                        <div><p class="profile-label">Placeholder profile</p><h3>Sample Name 03</h3><p class="team-role">Mechanical technician</p><p>Works on vehicle servicing, diagnostics and general mechanical repairs.</p></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="section contact-section" id="contact">
             <div class="wrap contact-layout">
                 <div class="contact-copy">
                     <p class="eyebrow">Find the workshop</p>
                     <h2>Talk to our team.</h2>
-                    <p><a href="tel:+27662333312">Call us</a> to discuss a repair, machining job or visit to the workshop. Please contact us to confirm current opening hours.</p>
+                    <p><a href="tel:+27662333312">Call us</a> to discuss a repair, machining job or visit during our opening hours.</p>
                     <div class="contact-detail"><span class="quick-symbol" aria-hidden="true">↗</span><div><b>Call us</b><p><a href="tel:+27662333312">+27 66 233 3312</a></p></div></div>
                     <div class="contact-detail"><span class="quick-symbol" aria-hidden="true">⌖</span><div><b>Visit us</b><p>11 Platina Drive, Kuleka<br>Empangeni, 3880</p></div></div>
+                    <div class="contact-detail"><span class="quick-symbol" aria-hidden="true">◷</span><div><b>Opening hours</b><dl class="opening-hours"><div><dt>Mon–Fri</dt><dd>7:00 AM–4:30 PM</dd></div><div><dt>Saturday</dt><dd>8:00 AM–1:30 PM</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl></div></div>
                     <div class="contact-actions">
                         <a class="button button-dark" href="https://www.google.com/maps/search/?api=1&amp;query=11+Platina+Drive%2C+Kuleka%2C+Empangeni%2C+3880" target="_blank" rel="noopener noreferrer">Get directions <span class="arrow" aria-hidden="true">↗</span></a>
                         <a class="button button-whatsapp" href="https://wa.me/27662333312?text=Hi%20KZN%20Auto%20Engineering%2C%20I%27d%20like%20to%20ask%20about%20a%20vehicle%20repair." target="_blank" rel="noopener noreferrer">Message on WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
@@ -497,6 +749,25 @@
         const quoteVehicle = quoteForm.querySelector("#quote-vehicle");
         const quoteYear = quoteForm.querySelector("#quote-year");
         quoteYear.max = String(new Date().getFullYear() + 1);
+
+        const revealTargets = document.querySelectorAll(
+            ".about-copy, .fact-list, .team-copy, .team-item, .section-intro, .service-panel, .quote-copy, .quote-form, .facility-item, .contact-copy"
+        );
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: .12, rootMargin: "0px 0px -36px 0px" });
+
+            revealTargets.forEach((element) => {
+                element.classList.add("scroll-reveal");
+                revealObserver.observe(element);
+            });
+        }
 
         const validateQuoteField = (field) => {
             let message = "";
